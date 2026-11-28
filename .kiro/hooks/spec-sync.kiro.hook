@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Keep tasks.md in sync",
+  "description": "When a new test file is created, tick the matching task in tasks.md and note any requirement it covers.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["test/*.test.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new test file was created. Find the matching task in .kiro/specs/ghostcities-builder/tasks.md, mark it [x] if its listed cases are all covered, and list any acceptance criteria from requirements.md that still lack a test."
+  }
+}

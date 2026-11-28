@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run unit tests on save",
+  "description": "Whenever a pure module or a test file is saved, run the node --test suite and fix any failure before continuing.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/*.js", "test/*.test.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A source or test file was just saved. Run `npm test`. If any test fails, explain the failing assertion, fix the code (not the test, unless the test contradicts requirements.md), and re-run until green."
+  }
+}

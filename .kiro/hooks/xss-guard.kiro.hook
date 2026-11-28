@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "XSS guard for renderer",
+  "description": "When render.js or app.js changes, audit that every interpolated string goes through escHtml and no unescaped innerHTML is introduced (Requirement 14).",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/render.js", "src/app.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the diff of the saved file against Requirement 14 in .kiro/specs/ghostcities-builder/requirements.md. Flag any template literal interpolation in HTML that is not wrapped in escHtml(), any href that bypasses the URL allow-list, and any innerHTML assignment fed by user or AI text. Propose a minimal fix."
+  }
+}

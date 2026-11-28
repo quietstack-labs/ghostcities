@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GhostCities</title>
+  <meta name="description" content="GeoCities died in 2009. We dug it up. Build a haunted 1999 homepage with in-browser AI: marquee, blink, hit counter, guestbook, webring." />
+  <meta name="theme-color" content="#0b0712" />
+  <meta property="og:title" content="GhostCities: GeoCities, resurrected" />
+  <meta property="og:description" content="Type one line. Get a haunted 1999 homepage. In-browser AI, no server, no account." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/neighborhoods.css" />
+  <link rel="stylesheet" href="styles/widgets.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="fog" aria-hidden="true"></div>
+
+  <header class="app-head">
+    <h1 class="logo"><span class="logo-ghost" aria-hidden="true">👻</span>Ghost<span>Cities</span></h1>
+    <p class="tagline">GeoCities died in 2009. <em>We dug it up.</em></p>
+    <p id="ai-status" class="ai-chip" role="status">Checking for an AI spirit…</p>
+  </header>
+
+  <main class="app-grid">
+    <section id="builder" class="panel" aria-labelledby="builder-h">
+      <h2 id="builder-h">1. Claim your plot</h2>
+      <form id="build-form" novalidate>
+        <fieldset class="hoods">
+          <legend>Haunted neighborhood</legend>
+          <div id="hood-list" class="hood-list"></div>
+        </fieldset>
+        <label for="desc">What is your homepage about?</label>
+        <textarea id="desc" name="desc" rows="3" maxlength="400" placeholder="my page about my cat who is a vampire">my page about my cat who is a vampire</textarea>
+        <p class="hint"><span id="desc-count">0</span>/280 characters</p>
+        <p id="desc-error" class="error" role="alert" hidden></p>
+        <div class="row">
+          <button type="submit" class="btn btn-primary" id="summon">☠ Raise my page</button>
+          <button type="button" class="btn" id="surprise" aria-label="Fill in a random haunted idea">🎲 Surprise me</button>
+        </div>
+      </form>
+      <details class="about-box">
+        <summary>What is this?</summary>
+        <p>In 1999 GeoCities hosted millions of hand-made homepages in "neighborhoods". Yahoo! shut it down in 2009. GhostCities brings the craft back: marquees, a CSS-revived <code>&lt;blink&gt;</code>, odometer hit counters, guestbooks and webrings, written by Chrome's on-device AI when available and by a seeded offline generator when not.</p>
+        <p>Nothing leaves your browser. No account, no server, no tracking.</p>
+      </details>
+    </section>
+
+    <section class="browser" aria-label="Preview of your GhostCities page">
+      <div class="browser-bar">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="browser-title" id="browser-title">Netscape Navigator: GhostCities</span>
+      </div>
+      <div class="browser-tools" aria-hidden="true">
+        <span>◀ Back</span><span>Forward ▶</span><span>⟳ Reload</span><span>⌂ Home</span>
+        <span class="nav-n">N</span>
+      </div>
+      <div class="browser-loc">
+        <span>Location:</span>
+        <output id="location" class="loc-field">http://www.ghostcities.com/</output>
+      </div>
+      <div id="preview" data-neighborhood="CryptValley" tabindex="-1">
+        <div class="empty-grave">
+          <p class="tomb">R.I.P.<br />GeoCities<br /><small>1994 – 2009</small></p>
+          <p>Pick a neighborhood, describe your page, and press <strong>Raise my page</strong>.</p>
+        </div>
+      </div>
+      <div class="browser-status" id="statusbar">Document: Done</div>
+    </section>
+
+    <aside id="editor" class="panel" aria-labelledby="editor-h">
+      <h2 id="editor-h">2. Decorate</h2>
+      <fieldset id="widget-toggles" class="toggles" disabled>
+        <legend>Widgets</legend>
+        <label><input type="checkbox" data-widget="marquee" checked /> Marquee</label>
+        <label><input type="checkbox" data-widget="blink" checked /> Blink</label>
+        <label><input type="checkbox" data-widget="hitCounter" checked /> Hit counter</label>
+        <label><input type="checkbox" data-widget="guestbook" checked /> Guestbook</label>
+        <label><input type="checkbox" data-widget="webring" checked /> Webring</label>
+        <label><input type="checkbox" data-widget="chiptune" /> Chiptune 🎵</label>
+      </fieldset>
+      <fieldset class="toggles">
+        <legend>Effects</legend>
+        <label><input type="checkbox" id="fx-trail" checked /> Bat cursor trail</label>
+        <label><input type="checkbox" id="fx-contrast" /> High contrast</label>
+      </fieldset>
+      <p class="hint">Tip: click any text on your page to edit it in place.</p>
+
+      <h2>3. Haunt the web</h2>
+      <div class="actions" id="actions">
+        <button type="button" class="btn" id="regen" disabled aria-label="Regenerate the page copy">⟳ Regenerate</button>
+        <button type="button" class="btn" id="share" disabled aria-label="Copy a share link">🔗 Share link</button>
+        <button type="button" class="btn btn-primary" id="export" disabled aria-label="Download as a single HTML file">💾 Export .html</button>
+      </div>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <footer class="app-foot">
+    <p>Built for <strong>Kiroween 2026</strong> · Resurrection category · spec-driven with Kiro · <a href="https://github.com/quietstack-labs/ghostcities">source (MIT)</a> · QuietStack Labs</p>
+    <p class="best-viewed">Best viewed with Netscape Navigator 4.0 at 800×600 <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1" height="1" /></p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

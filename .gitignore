@@ -1,0 +1,8 @@
+node_modules/
+# submission material kept local until reviewed
+OWNER_STEPS.md
+DEVPOST.md
+VIDEO_SCRIPT.md
+SOCIAL_POST.md
+video/
+*.log.tmp

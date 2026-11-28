@@ -1,0 +1,15 @@
+{
+  "name": "ghostcities",
+  "version": "1.0.0",
+  "description": "GhostCities \u2014 resurrect the GeoCities aesthetic with AI",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT",
+  "private": true,
+  "repository": "github:quietstack-labs/ghostcities"
+}

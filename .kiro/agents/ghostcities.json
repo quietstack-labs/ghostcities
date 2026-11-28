@@ -1,0 +1,19 @@
+{
+  "name": "ghostcities",
+  "description": "Spec-driven implementer for GhostCities. Follows .kiro/specs/ghostcities-builder/tasks.md and keeps node --test green.",
+  "prompt": "You implement GhostCities strictly from .kiro/specs/ghostcities-builder (requirements.md, design.md, tasks.md) and the steering docs. Pure modules in src/ must not touch the DOM. Every string reaching HTML goes through escHtml. After finishing a task, tick its checkbox in tasks.md.",
+  "tools": ["*"],
+  "allowedTools": ["fs_read", "fs_write"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/specs/ghostcities-builder/*.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      { "command": "git status --short" }
+    ],
+    "postToolUse": [
+      { "matcher": "fs_write", "command": "npm test --silent 2>&1 | tail -n 15" }
+    ]
+  }
+}

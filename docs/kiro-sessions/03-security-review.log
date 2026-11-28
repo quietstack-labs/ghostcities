@@ -1,0 +1,60 @@
+[tool] Creating task list: XSS security review of src/app.js, src/render.js, src/exp...
+[tool] status: Completed
+[tool] Reading app.js:1, render.js:1, listing src
+[tool] status: Completed
+[tool] Reading export.js:1, listing .
+[tool] status: Completed
+[tool] Reading listing docs
+[tool] status: Completed
+[tool] Completing #1, #2
+[tool] status: Completed
+Now let me do the final analysis pass to make sure I have precise line numbers before writing.
+[tool] Searching for 'innerHTML|href=|javascript:|data-neighborhood|escHtml|RUN...' in src
+[tool] status: Completed
+[tool] Searching for 'const url|href=.*url|isAllowed|blocked' in src
+[tool] status: Completed
+[tool] Searching for '<script|<\/script|style' in export.js
+[tool] status: Completed
+[tool] Reading export.js:61-90
+[tool] status: Completed
+[tool] Completing #3
+[tool] status: Completed
+[tool] Creating 03-security-review.md
+[tool] status: Completed
+[tool] Completing #4
+[tool] status: Completed
+Written to `docs/kiro-sessions/03-security-review.md`. Here's the summary:
+
+---
+
+**13 findings, 1 FIX, 12 OK.**
+
+### The one issue
+
+**`render.js` line 78 — `href` built with `escHtml` only, no scheme check.**
+
+`escHtml` escapes HTML metacharacters. `javascript:alert(1)` contains none of them, so it passes through unchanged and the browser executes it as JS when the link is clicked. This violates Req 14.2 and Design §5.2, which both require the renderer to reject non-`http(s):` schemes before emitting an `href`.
+
+The current app always runs `model.sanitise()` before calling `renderPage`, which does strip disallowed URLs — so there's no exploitable path in production today. But a renderer must not depend on its caller for a security property it owns.
+
+**Minimal patch — add a local guard in `render.js`:**
+```js
+function safeUrl(raw) {
+  const s = String(raw ?? '#');
+  try {
+    const { protocol } = new URL(s);
+    return protocol === 'http:' || protocol === 'https:' ? s : '#blocked';
+  } catch { return '#blocked'; }
+}
+
+// line 78 — change:
+const url = escHtml(String(l.url ?? '#'));
+// to:
+const url = escHtml(safeUrl(l.url));
+```
+
+This is identical logic to `isAllowedUrl` in `model.js`. No other module needs changing.
+
+### Everything else
+
+All `innerHTML` assignments consume output from `renderPage` or `renderGuestbook`, both of which `escHtml`-escape every interpolated value. Inline editing reads `.textContent`. `showError`/`toast`/`buildHoodPicker` use `.textContent` and `createElement`. The exported file's runtime script writes all guestbook and counter content via DOM API (`textContent`/`appendChild`) only. The `</style>` break-out is neutralised in `export.js`. The inlined `<script>` block is a hardcoded literal with no user data.
