@@ -185,7 +185,7 @@ Sub-bullets reference requirements as _Requirements: §x.y_.
 
 ## Phase 7 — Integration & Deployment
 
-- [ ] 24. End-to-end smoke test (manual)
+- [x] 24. End-to-end smoke test (manual)
   - Load `index.html` from `file://` and from a local HTTP server
   - Generate a page for each of the 5 neighborhoods using the offline generator
   - Encode to URL hash, reload, verify same page renders
@@ -193,11 +193,11 @@ Sub-bullets reference requirements as _Requirements: §x.y_.
   - Toggle each widget on and off, verify preview updates
   - _Requirements: §1.2, §4.2, §8.2, §9.2, §7.2, §7.3_
 
-- [ ] 25. `node --test` CI check
+- [x] 25. `node --test` CI check
   - Confirm `npm test` exits 0 with all 7 test files passing
   - _Requirements: §15.1, §15.2, §15.3_
 
-- [ ] 26. GitHub Pages deployment
+- [x] 26. GitHub Pages deployment
   - Confirm `index.html` and all assets are at repo root (or `/docs`)
   - Enable GitHub Pages in repo settings; verify live URL loads and generates a page
   - _Requirements: implicit from product brief (static, GitHub Pages deployable)_

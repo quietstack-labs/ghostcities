@@ -8,6 +8,7 @@ GeoCities-style homepage: scrolling marquee, a CSS-revived `<blink>`, an odomete
 guestbook, a webring, an under-construction banner, a bat cursor trail and a chiptune you can unmute.
 
 - **Live:** https://quietstack-labs.github.io/ghostcities/
+- **Demo video (2:13):** https://youtu.be/QKblfsDCUII
 - **Kiroween 2026 category:** Resurrection
 - **License:** MIT
 
